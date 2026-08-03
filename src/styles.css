@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Temporarily disable tw-animate-css until CRA build supports its custom property functions. */
+/* @import "tw-animate-css"; */
+
+:root {
+  --radius: 0.75rem;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --c-purple: #7b6eff;
+  --c-purple-dim: rgba(123, 110, 255, 0.12);
+  --c-purple-border: rgba(123, 110, 255, 0.3);
+  --c-purple-glow: rgba(123, 110, 255, 0.18);
+
+  --c-blue: #38bfff;
+
+  --c-lime: #c7f87a;
+  --c-lime-dim: #a4d455;
+  --c-lime-bg: rgba(199, 248, 122, 0.1);
+  --c-lime-border: rgba(199, 248, 122, 0.25);
+
+  --c-hot: #ff8c69;
+  --c-hot-bg: rgba(255, 140, 105, 0.1);
+  --c-hot-border: rgba(255, 140, 105, 0.25);
+
+  --c-new-bg: rgba(56, 191, 255, 0.1);
+  --c-new-border: rgba(56, 191, 255, 0.25);
+
+  --c-rising: #ffd166;
+  --c-rising-bg: rgba(255, 209, 102, 0.1);
+  --c-rising-border: rgba(255, 209, 102, 0.25);
+
+  --bg-base: #0a0b12;
+  --bg-surface: #0d0e14;
+  --bg-card: #13141f;
+  --bg-elevated: #1a1b2a;
+
+  --bg-hover: rgba(123, 110, 255, 0.07);
+  --bg-hover-strong: rgba(123, 110, 255, 0.12);
+
+  --t-primary: #eeedf8;
+  --t-secondary: #8b8ba8;
+  --t-muted: #55546a;
+
+  --b-subtle: rgba(255, 255, 255, 0.06);
+  --b-mid: rgba(255, 255, 255, 0.11);
+  --b-strong: rgba(255, 255, 255, 0.18);
+
+  /* shadcn semantic mapping (dark only platform) */
+  --background: var(--bg-base);
+  --foreground: var(--t-primary);
+  --card: var(--bg-card);
+  --card-foreground: var(--t-primary);
+  --popover: var(--bg-elevated);
+  --popover-foreground: var(--t-primary);
+  --primary: var(--c-purple);
+  --primary-foreground: #0a0b12;
+  --secondary: var(--bg-elevated);
+  --secondary-foreground: var(--t-primary);
+  --muted: var(--bg-elevated);
+  --muted-foreground: var(--t-secondary);
+  --accent: var(--bg-hover-strong);
+  --accent-foreground: var(--t-primary);
+  --destructive: #ff6b6b;
+  --destructive-foreground: #0a0b12;
+  --border: var(--b-subtle);
+  --input: var(--b-mid);
+  --ring: var(--c-purple);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--t-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--c-purple-dim);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--b-mid);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--b-strong);
+    background-clip: content-box;
+  }
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--b-subtle);
+}
+
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--b-subtle);
+  border-radius: var(--radius-xl);
+}
+
+.glow-brand {
+  box-shadow:
+    0 0 0 1px var(--c-purple-border),
+    0 12px 40px -12px var(--c-purple-glow);
+}
+
+.text-gradient-brand {
+  background: linear-gradient(92deg, var(--c-purple), var(--c-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
